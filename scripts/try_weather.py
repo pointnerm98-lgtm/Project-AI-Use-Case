@@ -30,7 +30,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from peakcast.safety_guard import check_message
 from peakcast.slots import extract_slots
 from peakcast.weather import (
-    SOURCE_OFFLINE,
     ForecastOutOfRangeError,
     WeatherReport,
     get_forecast,

@@ -2096,3 +2096,53 @@ Changed: the *"next Friday"* cases in `test_slots.py` and `test_dialogue.py`
 - The *Lawinenstein* triggers the avalanche referral.
 - The `out_of_scope` quantity leak (strict xfail) is still open.
 - Exam 2 has only 5 sentences per intent.
+
+---
+
+## Step 12 — Tidy-up for final submission (no logic changes) (2026-11-30)
+
+Done on the branch `tidy-up`, so the deployed app (built from `master`) was
+not touched. No logic, answers, wording, thresholds, model settings, data or
+tests were changed.
+
+### Removed
+
+- **Caches** (local only, already git-ignored): `__pycache__/` in the project
+  root, `peakcast/`, `scripts/` and `tests/`, and `.pytest_cache/`.
+- **Three unused imports**, found with pyflakes: `field` in
+  `peakcast/dialogue.py`, `ROLE_BOT` in `scripts/analyze_transcripts.py`,
+  `SOURCE_OFFLINE` in `scripts/try_weather.py`.
+- No commented-out dead code and no scratch or debug files were found; all
+  explanatory comments and docstrings stay.
+
+`.gitignore` now also covers `.mypy_cache/`, `.ruff_cache/`,
+`.ipynb_checkpoints/` and `.DS_Store`, next to the existing `__pycache__/`,
+`*.py[cod]` and `.pytest_cache/`.
+
+### README fixes
+
+- Place count corrected to the real row count of `data/places_at.csv`:
+  **33 154** (was 32 958, the step 5 figure before later gazetteer rebuilds).
+- The demo transcript replaced with the current output of *"How windy is it on
+  the Hochkönig today?"* → *"And tomorrow?"* → *"And what about Kaprun?"*, run
+  with `chat_cli.py --offline --seed 17` so it is reproducible (checked: two
+  runs, identical output). The paragraph under it now quotes the current
+  model's probabilities (p = 0.29 and p = 0.52) instead of the step 7 ones.
+- Live link <https://peakcast.streamlit.app/> added (with the wake-up note),
+  and a note that an AI coding agent was used to help write the code.
+- Install guide checked from a clean clone and a new virtual environment,
+  step by step on Windows (PowerShell, Python 3.12): every command worked as
+  written, the full test suite passed there and the app started. Nothing had
+  to be fixed. The Linux/macOS block could not be run on this machine.
+
+### Checks
+
+- Tests: **424 passed** before and after (3 live tests skipped, 1 strict
+  xfail, both unchanged).
+- App started locally; one question asked in live mode (answer labelled
+  *live forecast*) and one in offline demo mode (labelled *sample data*), no
+  exceptions.
+- Observation, not a repo problem: the `streamlit.exe` launcher in the old
+  local `.venv` no longer starts; `python -m streamlit run app.py` (already in
+  the README's troubleshooting table) works, and a freshly created venv has no
+  such problem.
