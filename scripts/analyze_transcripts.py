@@ -46,7 +46,6 @@ from peakcast.slots import DATA_DIR
 from peakcast.transcript import (
     FEEDBACK_DOWN,
     FEEDBACK_UP,
-    ROLE_BOT,
     ROLE_USER,
     Transcript,
     TurnRecord,

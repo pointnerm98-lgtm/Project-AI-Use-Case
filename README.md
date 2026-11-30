@@ -3,6 +3,12 @@
 **Course:** Project: AI Use Case (IU International University, MSc Artificial Intelligence)
 **Author:** Markus Pointner (IU14161364)
 **Phase:** 2 — Implementation
+**Live app:** <https://peakcast.streamlit.app/> — if the app is asleep, click
+the wake-up button and wait about a minute.
+
+> **Use of AI tools:** an AI coding agent was used to help write the code,
+> tests and documentation of this project. Design decisions, evaluation and
+> testing are documented step by step in `DEVLOG.md`.
 
 ---
 
@@ -271,33 +277,41 @@ On a fresh checkout there is no trained model (`models/*.joblib` is
 git-ignored, being a build artefact), so the bot trains one on first start and
 says so. Nothing else has to be run by hand.
 
-A conversation, exactly as produced by `chat_cli.py --seed 17`:
+A conversation, exactly as produced by `python scripts/chat_cli.py --offline
+--seed 17`. It runs in **offline mode** so that it is reproducible: the numbers
+come from the fictional demo dataset (keyed by day offset, so the output is the
+same on any date) and the fixed seed fixes the phrasing. With live data the
+values differ.
 
 ```
-You: How windy is it on the Hochkoenig today?
+You: How windy is it on the Hochkönig today?
 
-PeakCast: Today on the Hochkönig expect 27 km/h of wind and gusts to 61
-          km/h. That is not flying weather, and exposed ridges will be
-          unpleasant.
+PeakCast: Today on the Hochkönig expect 12 km/h of wind and gusts to 26
+          km/h. Around or below freezing, so expect icy patches early and
+          late. Heads-up: the live forecast service is unreachable right
+          now, so these are sample values from the offline demo dataset, not
+          a real forecast.
 
 You: And tomorrow?
 
-PeakCast: Wind on the Hochkönig tomorrow is around 16 km/h, with gusts up to
-          35 km/h. Worth checking before you launch.
+PeakCast: Wind on the Hochkönig tomorrow is around 15 km/h, with gusts up to
+          32 km/h. Around or below freezing, so expect icy patches early and
+          late. (Sample data, not a real forecast.)
 
-You: What about Kaprun?
+You: And what about Kaprun?
 
-PeakCast: Wind in Kaprun tomorrow is around 3 km/h, with gusts up to 4 km/h.
-          Fog is likely, so do not count on the view or on landmarks.
+PeakCast: Wind in Kaprun tomorrow is around 11 km/h, with gusts up to 24
+          km/h. (Sample data, not a real forecast.)
 ```
 
 Neither follow-up contains a weather word, so the intent classifier cannot
-carry them on its own - *"And tomorrow?"* comes back at p = 0.31 and
-*"What about Kaprun?"* as confident `out_of_scope`. The dialogue manager
+carry them on its own - with the current model (iteration 2) *"And
+tomorrow?"* comes back at p = 0.29, below the 0.35 threshold, and *"And what
+about Kaprun?"* as confident `out_of_scope` (p = 0.52). The dialogue manager
 reuses the remembered intent with the new slot instead. See `DEVLOG.md`,
-step 7. (This transcript is from step 7. Since step 11 the gust hint is written
-for the activity the conversation mentions - the flying wording above only
-appears when someone talks about paragliding.)
+step 7. Since step 11 the gust hint is written for the activity the
+conversation mentions; the "not flying weather" wording only appears when
+someone talks about paragliding.
 
 ### What the bot understands (since step 11)
 
@@ -387,7 +401,9 @@ next.
 ## 6. Deployment (Streamlit Community Cloud)
 
 The app runs unchanged on [Streamlit Community
-Cloud](https://share.streamlit.io). Nothing about the local ZIP/README route
+Cloud](https://share.streamlit.io) and is live at
+<https://peakcast.streamlit.app/> (if it is asleep, click the wake-up button).
+Nothing about the local ZIP/README route
 above changes - the same `app.py` and the same `requirements.txt`.
 
 ### What to click
@@ -464,7 +480,7 @@ above changes - the same `app.py` and the same `requirements.txt`.
 > client in `peakcast/weather.py` would only need its endpoint URL changed.
 
 `data/places_at.csv` is a filtered and reduced derivative of the GeoNames
-Austria dump: 32 958 of 52 912 rows, restricted to the populated places and
+Austria dump: 33 154 of 52 912 rows, restricted to the populated places and
 terrain features a weather bot can be asked about, with the alternate-name
 field cleaned down to the usable spellings. The raw dump is not committed; see
 `scripts/build_places.py`.
